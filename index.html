@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting to Upload...</title>
+    <script>
+        // ВАШЕ ДОВГЕ ПОСИЛАННЯ НА СКРИПТ (Вставте його сюди між лапками)
+        var scriptUrl = "https://script.google.com/macros/s/AKfycbw7bComqe81LguD7FCu78Ql9gJd20D8NnKCpRVgKlqaPaEbvyKWl9-5Yg6e02RNXdC6/exec";
+
+        // Отримуємо ID з посилання
+        const params = new URLSearchParams(window.location.search);
+        const folderId = params.get('id');
+
+        if (folderId) {
+            // Якщо ID є, перекидаємо на скрипт
+            window.location.href = scriptUrl + "?id=" + folderId;
+        } else {
+            // Якщо ID забули вказати
+            document.write("Error: Folder ID missing in the link.");
+        }
+    </script>
+</head>
+<body>
+    <p>Please wait, redirecting to secure upload form...</p>
+</body>
+</html>
